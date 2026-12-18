@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nine Lanterns — Sembilan Lentera</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <!-- Night-festival backdrop: indigo sky, moon, rooftops, lantern strings -->
+  <svg id="scene" viewBox="0 0 1280 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#0b1035"/><stop offset="0.45" stop-color="#1d1650"/>
+        <stop offset="0.75" stop-color="#3b1d5e"/><stop offset="1" stop-color="#57264f"/>
+      </linearGradient>
+      <radialGradient id="moonGlow"><stop offset="0" stop-color="#fff6d8"/><stop offset="0.55" stop-color="#f7e7ae"/><stop offset="1" stop-color="#f7e7ae" stop-opacity="0"/></radialGradient>
+      <radialGradient id="lampGlow"><stop offset="0" stop-color="#ffd98a" stop-opacity="0.9"/><stop offset="1" stop-color="#ff9d3c" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="1280" height="800" fill="url(#sky)"/>
+    <g fill="#ffffff">
+      <circle cx="90" cy="60" r="2.2"/><circle cx="240" cy="110" r="1.6"/><circle cx="420" cy="45" r="2"/>
+      <circle cx="610" cy="90" r="1.5"/><circle cx="760" cy="40" r="2.1"/><circle cx="930" cy="120" r="1.6"/>
+      <circle cx="1120" cy="55" r="2.3"/><circle cx="1210" cy="150" r="1.6"/><circle cx="520" cy="150" r="1.4"/>
+      <circle cx="150" cy="190" r="1.5"/><circle cx="1050" cy="200" r="1.4"/><circle cx="330" cy="170" r="1.3"/>
+    </g>
+    <circle cx="1152" cy="104" r="92" fill="url(#moonGlow)"/>
+    <circle cx="1152" cy="104" r="46" fill="#fdf3cf"/>
+    <circle cx="1136" cy="90" r="8" fill="#e9d9a8"/><circle cx="1168" cy="120" r="6" fill="#e9d9a8"/>
+    <!-- distant rooftops -->
+    <path d="M0 330 L120 330 L150 292 L300 292 L330 330 L520 330 L560 288 L740 288 L780 330 L980 330 L1010 296 L1180 296 L1210 330 L1280 330 L1280 800 L0 800z" fill="#150f33" opacity="0.85"/>
+    <path d="M0 392 L200 392 L240 348 L470 348 L510 392 L760 392 L800 352 L1040 352 L1080 392 L1280 392 L1280 800 L0 800z" fill="#0e0a26"/>
+    <g fill="#ffca7a" opacity="0.9">
+      <rect x="70" y="350" width="14" height="18"/><rect x="210" y="368" width="12" height="16"/>
+      <rect x="620" y="356" width="14" height="18"/><rect x="880" y="372" width="12" height="16"/>
+      <rect x="1100" y="350" width="14" height="18"/><rect x="430" y="380" width="11" height="15"/>
+    </g>
+    <!-- lantern strings -->
+    <path d="M-20 70 Q320 190 660 84 T1300 96" fill="none" stroke="#00000088" stroke-width="3"/>
+    <path d="M-20 150 Q340 262 700 168 T1300 182" fill="none" stroke="#00000088" stroke-width="3"/>
+    <g>
+      <circle cx="120" cy="112" r="34" fill="url(#lampGlow)"/><ellipse cx="120" cy="112" rx="15" ry="19" fill="#ff8c42"/>
+      <circle cx="300" cy="138" r="34" fill="url(#lampGlow)"/><ellipse cx="300" cy="138" rx="15" ry="19" fill="#ff5d8f"/>
+      <circle cx="480" cy="124" r="34" fill="url(#lampGlow)"/><ellipse cx="480" cy="124" rx="15" ry="19" fill="#ffd166"/>
+      <circle cx="660" cy="92" r="34" fill="url(#lampGlow)"/><ellipse cx="660" cy="92" rx="15" ry="19" fill="#17c3b2"/>
+      <circle cx="850" cy="104" r="34" fill="url(#lampGlow)"/><ellipse cx="850" cy="104" rx="15" ry="19" fill="#9b5de5"/>
+      <circle cx="1030" cy="98" r="34" fill="url(#lampGlow)"/><ellipse cx="1030" cy="98" rx="15" ry="19" fill="#ff8c42"/>
+      <circle cx="200" cy="206" r="30" fill="url(#lampGlow)"/><ellipse cx="200" cy="206" rx="13" ry="17" fill="#ffd166"/>
+      <circle cx="520" cy="214" r="30" fill="url(#lampGlow)"/><ellipse cx="520" cy="214" rx="13" ry="17" fill="#17c3b2"/>
+      <circle cx="900" cy="196" r="30" fill="url(#lampGlow)"/><ellipse cx="900" cy="196" rx="13" ry="17" fill="#ff5d8f"/>
+      <circle cx="1180" cy="188" r="30" fill="url(#lampGlow)"/><ellipse cx="1180" cy="188" rx="13" ry="17" fill="#ffd166"/>
+    </g>
+    <!-- fireflies / bokeh -->
+    <g fill="#ffe9a3">
+      <circle cx="180" cy="470" r="4" opacity="0.7"/><circle cx="1080" cy="500" r="5" opacity="0.6"/>
+      <circle cx="960" cy="420" r="3.4" opacity="0.8"/><circle cx="300" cy="540" r="3.6" opacity="0.6"/>
+      <circle cx="640" cy="300" r="3" opacity="0.7"/><circle cx="90" cy="620" r="4.4" opacity="0.5"/>
+      <circle cx="1200" cy="640" r="4.6" opacity="0.55"/>
+    </g>
+  </svg>
+
+  <header id="hud">
+    <div class="hud-side you">
+      <div class="hud-name">🏮 YOU</div>
+      <div class="hud-score" id="playerScore">0</div>
+      <div class="hud-lives" id="playerLives"></div>
+    </div>
+    <div class="hud-center">
+      <div id="nightLabel">🌙 NIGHT 1 / 3</div>
+      <div id="targetLabel">TARGET 110</div>
+    </div>
+    <div class="hud-side keeper">
+      <div class="hud-name">≋ WIND KEEPER</div>
+      <div class="hud-score" id="keeperScore">0</div>
+      <div class="hud-lives" id="keeperLives"></div>
+    </div>
+  </header>
+
+  <section id="keeperZone">
+    <div id="keeperMood">≋ Wind Keeper</div>
+    <div id="keeperHand" class="hand-row"></div>
+  </section>
+
+  <section id="tableZone">
+    <div id="deckPile">
+      <div class="deck-card"><span>🏮</span><b id="deckCount">42</b><small>DECK</small></div>
+    </div>
+    <div id="riskMeter" class="risk cool"></div>
+    <div id="tableInfo">
+      <div id="tablePoints"></div>
+      <div id="comboBadges"></div>
+      <div id="gustLabel"></div>
+      <div id="message"></div>
+    </div>
+  </section>
+
+  <section id="playerZone">
+    <div id="playerHand" class="hand-row"></div>
+  </section>
+
+  <footer id="controls">
+    <button id="drawBtn" class="huge-btn draw">✦ DRAW <small>Space</small></button>
+    <button id="bankBtn" class="huge-btn bank">🏮 BANK <small>B</small></button>
+    <button id="gustBtn" class="huge-btn gust">≋ GUST <small>G</small></button>
+    <button id="helpBtn" class="icon-btn" title="Help (H)">?</button>
+    <button id="muteBtn" class="icon-btn" title="Mute (M)">🔊</button>
+  </footer>
+
+  <div id="banner" style="display:none"></div>
+  <div id="confettiLayer"></div>
+  <div id="rainLayer" style="display:none"></div>
+  <div id="overlay" style="display:none"></div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
